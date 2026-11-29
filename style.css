@@ -2113,3 +2113,20 @@ nav a:hover {
         height: 290px;
     }
 }
+
+
+.qr-placeholder {
+    overflow: hidden;
+    padding: 8px;
+    background: #fffaf2;
+    border: 2px solid #e8b77a;
+    border-radius: 12px;
+}
+
+.qr-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+}
