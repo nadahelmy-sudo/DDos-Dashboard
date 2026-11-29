@@ -1,0 +1,33 @@
+﻿Date,Product,Category,Size,Quantity,Unit Price (EGP)
+,Espresso,Hot,Medium,,60
+,Espresso,Hot,Large,,75
+,Espresso Macchiato,Hot,Medium,,65
+,Espresso Macchiato,Hot,Large,,80
+,Cortado,Hot,Medium,,65
+,Cortado,Hot,Large,,80
+,Flat White,Hot,Medium,,70
+,Flat White,Hot,Large,,85
+,Cappuccino,Hot,Medium,,75
+,Cappuccino,Hot,Large,,90
+,Caffè Latte,Hot,Medium,,75
+,Caffè Latte,Hot,Large,,90
+,Caffè Mocha,Hot,Medium,,85
+,Caffè Mocha,Hot,Large,,100
+,Caramel Latte,Hot,Medium,,85
+,Caramel Latte,Hot,Large,,100
+,Iced Americano,Cold,Medium,,70
+,Iced Americano,Cold,Large,,85
+,Iced Latte,Cold,Medium,,80
+,Iced Latte,Cold,Large,,95
+,Iced Spanish Latte,Cold,Medium,,95
+,Iced Spanish Latte,Cold,Large,,110
+,Iced Mocha,Cold,Medium,,95
+,Iced Mocha,Cold,Large,,110
+,Iced Caramel Macchiato,Cold,Medium,,100
+,Iced Caramel Macchiato,Cold,Large,,115
+,Iced White Mocha,Cold,Medium,,105
+,Iced White Mocha,Cold,Large,,120
+,Cold Brew,Cold,Medium,,90
+,Cold Brew,Cold,Large,,105
+,Iced Coconut Latte,Cold,Medium,,100
+,Iced Coconut Latte,Cold,Large,,115

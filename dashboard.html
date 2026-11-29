@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDos | Business Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Dashboard Navigation -->
+    <header class="dashboard-nav">
+        <div class="logo">
+            DDos
+            <span>Double Dose of Shots</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#employees">Employees</a>
+            <a href="#insights">Insights</a>
+        </nav>
+    </header>
+
+
+    <!-- Dashboard Main -->
+    <main class="dashboard-page">
+
+        <!-- Welcome Header -->
+        <section class="dashboard-header" id="overview">
+            <div>
+                <p class="dashboard-label">DDOS / ANALYTICS SYSTEM</p>
+                <h1>Business Performance</h1>
+                <p>Monitor, Analyze and Improve Your Business.</p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </section>
+
+
+        <!-- Sales Data Import -->
+        <!-- This section is automatically added by sales-import.js -->
+
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+                <p>Total Revenue</p>
+                <h3 id="totalRevenue">---</h3>
+                <span>November Sales Income</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Estimated Profit</p>
+                <h3 id="netProfit">---</h3>
+                <span>Revenue After Estimated Expenses</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Total Cups Sold</p>
+                <h3 id="totalCups">---</h3>
+                <span>Hot & Cold Drinks</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Best-Selling Product</p>
+                <h3 id="bestProduct">---</h3>
+                <span>Highest Quantity Sold</span>
+            </div>
+
+        </section>
+
+
+        <!-- Charts -->
+        <section class="charts-grid" id="analytics">
+
+            <!-- Sales Performance -->
+            <div class="chart-card">
+                <h3>Sales Performance</h3>
+                <p>Daily Hot, Cold and Total Revenue (November 1–30)</p>
+
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+
+            <!-- Products Performance -->
+            <div class="chart-card">
+                <h3>Top Selling Products</h3>
+                <p>Quantity Sold Across All 16 Products</p>
+
+                <div class="chart-container">
+                    <canvas id="productsChart"></canvas>
+                </div>
+            </div>
+
+
+            <!-- Financial Overview -->
+            <div class="chart-card">
+                <h3>Financial Overview</h3>
+                <p>Monthly Revenue, Estimated Expenses and Estimated Profit</p>
+
+                <div class="chart-container">
+                    <canvas id="financialChart"></canvas>
+                </div>
+            </div>
+
+
+            <!-- Expense Breakdown -->
+            <div class="chart-card">
+                <h3>Expense Breakdown</h3>
+                <p>Monthly Expenses by Category</p>
+
+                <div class="chart-container">
+                    <canvas id="expensesChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Employee Performance -->
+        <section class="employees-section" id="employees">
+
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-label">TEAM PERFORMANCE / 2026</p>
+                    <h2>Employee Performance</h2>
+                    <p>Illustrative employee sales figures and performance indicators for demonstration purposes.</p>
+                </div>
+
+                <span class="employees-count">TOP EMPLOYEES</span>
+            </div>
+
+
+            <div class="employees-table-wrapper">
+
+                <table class="employees-table">
+
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Employee</th>
+                            <th>Position</th>
+                            <th>Total Orders</th>
+                            <th>Total Sales</th>
+                            <th>Sales Share</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Employee 1 -->
+                        <tr>
+                            <td>#01</td>
+                            <td>James Wilson</td>
+                            <td>Barista</td>
+                            <td>245</td>
+                            <td>18,500 EGP</td>
+                            <td>
+                                <div class="sales-share">
+                                    <span>34.84%</span>
+                                    <div class="share-track">
+                                        <div class="share-fill gold-fill" style="width:34.84%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Excellent</td>
+                        </tr>
+
+
+                        <!-- Employee 2 -->
+                        <tr>
+                            <td>#02</td>
+                            <td>Olivia Smith</td>
+                            <td>Cashier</td>
+                            <td>198</td>
+                            <td>14,200 EGP</td>
+                            <td>
+                                <div class="sales-share">
+                                    <span>26.74%</span>
+                                    <div class="share-track">
+                                        <div class="share-fill blue-fill" style="width:26.74%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Very Good</td>
+                        </tr>
+
+
+                        <!-- Employee 3 -->
+                        <tr>
+                            <td>#03</td>
+                            <td>Daniel Brown</td>
+                            <td>Barista</td>
+                            <td>167</td>
+                            <td>11,800 EGP</td>
+                            <td>
+                                <div class="sales-share">
+                                    <span>22.22%</span>
+                                    <div class="share-track">
+                                        <div class="share-fill pink-fill" style="width:22.22%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Good</td>
+                        </tr>
+
+
+                        <!-- Employee 4 -->
+                        <tr>
+                            <td>#04</td>
+                            <td>Emma Johnson</td>
+                            <td>Manager</td>
+                            <td>120</td>
+                            <td>8,600 EGP</td>
+                            <td>
+                                <div class="sales-share">
+                                    <span>16.20%</span>
+                                    <div class="share-track">
+                                        <div class="share-fill gold-fill" style="width:16.20%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Good</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="dashboard-label">
+                Sales Share is calculated from the combined sales of the four listed employees.
+            </p>
+
+        </section>
+
+
+        <!-- Business Insights -->
+        <section class="insights-card" id="insights">
+            <h3>Business Insights</h3>
+            <p>
+                Business insights and actionable recommendations based on
+                sales trends, financial performance, and business data.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Business Data -->
+    <script src="data.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Excel Support -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Sales Data Import -->
+    <script src="sales-import.js"></script>
+
+</body>
+</html>
