@@ -78,27 +78,89 @@ const BUSINESS = {
       ["2026-01-06", "Design Pack", "Products", 650, E, E], ["2026-01-31", E, E, E, "Software", 300], ["2026-01-31", E, E, E, "Marketing", 450]] }
 };
 
+
 /* ---------- column roles + synonyms (English + Arabic) ---------- */
-const ROLE_KEYS = ["date", "item", "category", "quantity", "price", "amount", "expense", "expenseCategory", "currency"];
+
+const ROLE_KEYS = [
+  "date", "item", "category", "quantity", "price",
+  "amount", "expense", "expenseCategory", "currency"
+];
+
 const SYN = {
   date: ["date", "day", "order date", "sale date", "invoice date", "transaction date", "time", "تاريخ", "التاريخ", "يوم", "اليوم"],
+
   item: ["item", "product", "products", "name", "menu item", "meal", "dish", "drink", "sku", "article", "description", "منتج", "المنتج", "صنف", "الصنف", "اسم", "الاسم", "وجبة", "مشروب", "سلعة", "الوصف", "البيان"],
+
   category: ["category", "type", "group", "class", "department", "section", "فئة", "الفئة", "نوع", "النوع", "قسم", "القسم", "تصنيف", "التصنيف", "مجموعة"],
+
   quantity: ["quantity", "qty", "units", "units sold", "count", "pieces", "pcs", "cups", "items sold", "number sold", "كمية", "الكمية", "عدد", "العدد", "قطع", "وحدات"],
+
   price: ["price", "unit price", "price per unit", "rate", "selling price", "سعر", "السعر", "سعر الوحدة", "سعر البيع"],
-  amount: ["amount", "total", "revenue", "sales", "sale", "income", "total sales", "total price", "line total", "subtotal", "value", "اجمالي", "الاجمالي", "المبلغ", "مبلغ", "ايراد", "الايراد", "مبيعات", "المبيعات", "دخل", "الدخل", "قيمه", "القيمه"],
-  expense: ["expense", "expenses", "cost", "costs", "spending", "expenditure", "outgoing", "مصروف", "مصروفات", "المصروفات", "المصاريف", "مصاريف", "تكلفه", "التكلفه", "تكاليف", "نفقات"],
-  expenseCategory: ["expense type", "expense category", "expense name", "expense item", "cost type", "cost category", "نوع المصروف", "بند المصروف", "نوع التكلفه", "بند"],
+
+  amount: [
+    "sales amount", "sales amount row total", "row total",
+    "total sales", "total price", "line total", "subtotal",
+    "revenue", "income", "sales", "sale",
+    "amount", "total", "value",
+    "اجمالي", "الاجمالي", "المبلغ", "مبلغ",
+    "ايراد", "الايراد", "مبيعات", "المبيعات",
+    "دخل", "الدخل", "قيمه", "القيمه"
+  ],
+
+  expense: [
+    "expense amount", "total expenses", "expenses", "expense",
+    "cost amount", "costs", "cost", "spending",
+    "expenditure", "outgoing",
+    "مصروف", "مصروفات", "المصروفات", "المصاريف",
+    "مصاريف", "تكلفه", "التكلفه", "تكاليف", "نفقات"
+  ],
+
+  expenseCategory: [
+    "expense type", "expense category", "expense name",
+    "expense item", "cost type", "cost category",
+    "نوع المصروف", "بند المصروف", "نوع التكلفه", "بند"
+  ],
+
   currency: ["currency", "curr", "ccy", "عمله", "العمله"]
 };
-const SYN_N = Object.fromEntries(Object.entries(SYN).map(([r, a]) => [r, a.map(norm)]));
+
+const SYN_N = Object.fromEntries(
+  Object.entries(SYN).map(([r, a]) => [r, a.map(norm)])
+);
+
 function nameScore(role, header) {
-  const hn = norm(header); if (!hn) return 0;
+  const hn = norm(header);
+  if (!hn) return 0;
+
+  // Prevent sales columns from matching expense roles, and vice versa.
+  const isExpense =
+    /\b(expense|expenses|cost|costs|spending|expenditure)\b/.test(hn) ||
+    /مصروف|مصاريف|تكلف|نفقات/.test(hn);
+
+  const isSales =
+    /\b(sales|sale|revenue|income)\b/.test(hn) ||
+    /مبيعات|ايراد|دخل/.test(hn);
+
+  if (role === "amount" && isExpense) return 0;
+  if (role === "expense" && isSales) return 0;
+
+  // Exact standard names get the highest confidence.
+  if (SYN_N[role].includes(hn)) return 1;
+
   let best = 0;
+
   for (const s of SYN_N[role]) {
-    if (hn === s) return 1;
-    if ((" " + hn + " ").includes(" " + s + " ")) best = Math.max(best, 0.6 + 0.35 * Math.min(1, s.length / hn.length));
+    if (
+      s.includes(" ") &&
+      (" " + hn + " ").includes(" " + s + " ")
+    ) {
+      best = Math.max(
+        best,
+        0.6 + 0.35 * Math.min(1, s.length / hn.length)
+      );
+    }
   }
+
   return best;
 }
 
@@ -579,10 +641,20 @@ function renderSource() {
 function acceptList() { return [".csv", ".tsv", ".txt", ".json", ...Object.entries(FMT).filter(([, ok]) => ok).map(([e]) => "." + e)].join(","); }
 
 /* ----- manual table ----- */
+
 function newTable(rows, cols) {
-  S.tbl = { headers: Array.from({ length: cols }, (_, i) => B().head[i] || `Column ${i + 1}`), rows: Array.from({ length: rows }, () => Array(cols).fill("")), touched: false };
-  renderGrid();
+    S.tbl = {
+        headers: Array(cols).fill(""),
+        rows: Array.from(
+            { length: rows },
+            () => Array(cols).fill("")
+        ),
+        touched: false
+    };
+
+    renderGrid();
 }
+
 function renderGrid() {
   const wrap = el.grid, { headers, rows } = S.tbl; wrap.replaceChildren();
   const table = h("table", { class: "dic-table" });
@@ -602,7 +674,17 @@ function gridClick(e) {
   if (b.dataset.delrow !== undefined) { t.rows.splice(+b.dataset.delrow, 1); renderGrid(); }
 }
 function addRow() { if (S.tbl.rows.length >= MAN_ROWS) return toast(`The table is limited to ${MAN_ROWS} rows.`); S.tbl.rows.push(Array(S.tbl.headers.length).fill("")); S.tbl.touched = true; renderGrid(); }
-function addCol() { if (S.tbl.headers.length >= MAN_COLS) return toast(`The table is limited to ${MAN_COLS} columns.`); S.tbl.headers.push(`Column ${S.tbl.headers.length + 1}`); S.tbl.rows.forEach(r => r.push("")); S.tbl.touched = true; renderGrid(); }
+
+function addCol() {
+    if (S.tbl.headers.length >= MAN_COLS)
+        return toast(`The table is limited to ${MAN_COLS} columns.`);
+
+    S.tbl.headers.push("");
+    S.tbl.rows.forEach(r => r.push(""));
+    S.tbl.touched = true;
+    renderGrid();
+}
+
 function toast(msg) { setStatus(msg, "info"); }
 function gridPaste(e) {
   const t = e.target; if (!(t instanceof HTMLInputElement)) return;
@@ -772,7 +854,22 @@ function build() {
   const tabDefs = [["table", "▦", "Create My Own Table", "Type or paste (Ctrl+V) — no file needed"], ["file", "⇪", "Upload My File", ""], ["tpl", "❐", "Sample Templates", "Illustrative examples per business"]];
   el.tabs = tabDefs.map(([k, ic, t, d]) => h("button", { type: "button", role: "tab", class: "dic-tab", "data-tab": k, onclick: () => showTab(k) }, h("span", { class: "dic-ic" }, ic), h("b", null, t), h("small", null, k === "file" ? "CSV, JSON" + (FMT.xlsx || FMT.xls || FMT.ods ? ", Excel" : "") + " — any column names" : d)));
   // table panel
-  const rowsIn = h("input", { type: "number", min: 1, max: MAN_ROWS, value: 12, id: "dicRows" }), colsIn = h("input", { type: "number", min: 1, max: MAN_COLS, value: 4, id: "dicCols" });
+
+const rowsIn = h("input", {
+    type: "number",
+    min: 1,
+    max: MAN_ROWS,
+    value: 3,
+    id: "dicRows"
+});
+
+const colsIn = h("input", {
+    type: "number",
+    min: 1,
+    max: MAN_COLS,
+    value: 3,
+    id: "dicCols"
+});
   el.grid = h("div", { class: "dic-gridwrap", onclick: gridClick, oninput: gridInput, onpaste: gridPaste, onkeydown: gridKey });
   el.gridInfo = h("span", { class: "dic-note" });
   const gen = () => { const r = parseInt(rowsIn.value, 10), c = parseInt(colsIn.value, 10);
@@ -809,7 +906,7 @@ function build() {
     h("div", { class: "dic-tabs", role: "tablist" }, el.tabs), tablePanel, filePanel, tplPanel, el.review,
     h("div", { class: "dic-foot" }, el.chip, el.restore), el.status,
     h("p", { class: "dic-note small" }, "Privacy & storage: your data is processed only in this browser tab and is not uploaded or saved. It disappears when you refresh. Restore Sample Data brings back the original DDos dashboard without reloading."));
-  renderBiz(); showTab("table"); newTable(12, 4); renderSteps(); renderSource();
+renderBiz(); showTab("table"); newTable(3, 3); renderSteps(); renderSource();
   if (!window.Chart) setStatus("Charts could not load (Chart.js unavailable, are you offline?). KPIs and insights will still update.", "err");
 }
 build();
